@@ -1,0 +1,110 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #050505;
+  color: #ccc;
+  font-family: system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.panels-row {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: #080808;
+  border-radius: 10px;
+  padding: 24px;
+  border: 0.5px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.95),
+    0 8px 20px rgba(0, 0, 0, 0.75),
+    0 0 28px rgba(200, 215, 255, 0.07),
+    0 0 80px rgba(200, 215, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 1 360px;
+  width: 360px;
+  padding: 0;
+}
+
+/* Glow lives here, outside the canvas filter, so colors aren't distorted */
+.canvas-wrap {
+  width: 100%;
+  border-radius: 4px;
+  /* box-shadow set dynamically in JS */
+}
+
+.glaze-canvas {
+  display: block;
+  cursor: pointer;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  /* filter set dynamically in JS */
+}
+
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.ctl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ctl label {
+  font-size: 9px;
+  color: #555;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ctl span {
+  font-size: 10px;
+  color: #888;
+  font-weight: 500;
+  min-width: 24px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Knob canvas — cursor and drop shadow only; all visuals drawn in JS */
+.knob {
+  cursor: ns-resize;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.8));
+  touch-action: none;
+}
+
+.btn-regen {
+  font-size: 11px;
+  padding: 7px 14px;
+  background: transparent;
+  border: 0.5px solid #333;
+  border-radius: 4px;
+  color: #666;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.btn-regen:hover  { background: #1a1a1a; color: #ccc; border-color: #555; }
+.btn-regen:active { transform: scale(0.97); }
